@@ -48,6 +48,19 @@ h1 .hl{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var
 .sticky{position:fixed;left:0;right:0;bottom:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);padding:12px 16px;z-index:5}
 .sticky .inner{max-width:880px;margin:auto;display:flex;gap:12px;align-items:center}.sticky p{margin:0;font-weight:700;color:var(--navy);flex:1}.sticky a{white-space:nowrap}.wa{background:#128c4a!important;color:#fff!important;box-shadow:0 10px 22px rgba(18,140,74,.28)!important}.wa:hover{background:#0f7a40!important}.full-info{background:linear-gradient(180deg,#f4fde3,var(--card) 60%);border:1.5px solid var(--lime);border-radius:20px;padding:20px;margin:20px 0}.full-info h2{margin:0 0 6px;color:var(--navy);letter-spacing:-.02em}.price{font-size:30px;font-weight:800;color:var(--navy)}.price s{font-size:17px;color:var(--muted);font-weight:600}
 @media(max-width:560px){.stat{padding:12px}.stat strong{font-size:24px}.sticky p{display:none}.card{padding:20px}.logo{font-size:15px}}
+
+.card .lead{color:#243b5c;text-shadow:none;font-weight:500}
+.promo{margin:18px 0 14px;padding:20px 16px;border-radius:18px;background:linear-gradient(135deg,#071a36,#0a2c5c 60%,#123f7d);color:#fff;text-align:center;box-shadow:0 14px 30px rgba(7,26,54,.28);border:2px solid #b9f04d}
+.promo .promo-tag{display:inline-block;background:#dc2626;color:#fff;font-weight:800;font-size:12px;letter-spacing:.08em;padding:5px 12px;border-radius:999px;text-transform:uppercase}
+.promo .promo-old{margin-top:12px;font-size:17px;color:#c7d7f2}
+.promo .promo-old s{color:#ffb4b4;font-weight:700}
+.promo .promo-price{font-size:44px;line-height:1.05;font-weight:900;color:#b9f04d;letter-spacing:-.02em}
+.promo .promo-save{font-weight:700;color:#fff}
+.promo .promo-note{margin-top:6px;font-size:14px;color:#dbe7f7}
+.countdown{display:flex;justify-content:center;gap:8px;margin-top:14px}
+.countdown .cd{min-width:62px;padding:9px 6px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}
+.countdown .cd b{display:block;font-size:24px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
+.countdown .cd small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c7d7f2}
 </style>
 </head>
 <body>
@@ -108,7 +121,19 @@ h1 .hl{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var
       </div>
       <div class="weak" id="weakBox"></div>
       <p class="lead" style="font-size:17px">Sampel ini baru pemanasan. Di <b>versi penuh Anti Ribet</b> kamu lanjut ke 417 soal TWK, TIU, dan TKP, 3 Paket Tryout Penuh 110 soal/100 menit, analisis titik lemah, mode ulang soal salah, materi ringkas, dan kartu hasil.</p>
-      <p><b>Rp19.000</b> <s style="color:var(--muted)">Rp35.000</s> — tanpa login, langsung main.</p>
+      <div class="promo">
+        <span class="promo-tag">Promo Masa Pendaftaran CPNS</span>
+        <div class="promo-old">Harga asli <s>Rp35.000</s></div>
+        <div class="promo-price">Rp19.000</div>
+        <div class="promo-save">Hemat Rp16.000 — tanpa login, langsung main</div>
+        <div class="promo-note">Harga promo berakhir saat pendaftaran CPNS ditutup, 21 Desember 2026 pukul 23.59 WITA. Sisa waktunya:</div>
+        <div class="countdown" aria-label="Hitung mundur promo">
+          <div class="cd"><b id="cdD">0</b><small>Hari</small></div>
+          <div class="cd"><b id="cdH">00</b><small>Jam</small></div>
+          <div class="cd"><b id="cdM">00</b><small>Menit</small></div>
+          <div class="cd"><b id="cdS">00</b><small>Detik</small></div>
+        </div>
+      </div>
       <a class="btn" data-buy href="#" target="_blank" rel="noopener">Amankan Versi Penuh di Lynk.id →</a>
       <a class="btn wa" href="https://wa.me/6289513448923?text=Halo%20Admin%2C%20saya%20mau%20tanya-tanya%20dulu%20tentang%20Simulasi%20SKD%20CPNS%202026%20Anti%20Ribet%20versi%20penuh." target="_blank" rel="noopener" style="margin-top:14px">Tanya-Tanya Dulu via WhatsApp</a>
       <button class="btn secondary" id="again" style="margin-top:14px">Ulang Sampel Gratis</button>
@@ -206,6 +231,18 @@ function finish(){
   $("resultTitle").textContent=total>=60?"lumayan meyakinkan.":total>=45?"sudah ada modalnya.":"perlu dilatih serius.";
   show("result");playSound("finish");
 }
+
+// Hitung mundur promo sampai pendaftaran CPNS ditutup.
+const PROMO_END=new Date("2026-12-21T23:59:59+08:00").getTime();
+function tickCountdown(){
+  let diff=Math.max(0,PROMO_END-Date.now());
+  const d=Math.floor(diff/86400000);diff-=d*86400000;
+  const h=Math.floor(diff/3600000);diff-=h*3600000;
+  const m=Math.floor(diff/60000);const sec=Math.floor((diff-m*60000)/1000);
+  const pad=n=>String(n).padStart(2,"0");
+  if($("cdD")){$("cdD").textContent=d;$("cdH").textContent=pad(h);$("cdM").textContent=pad(m);$("cdS").textContent=pad(sec)}
+}
+tickCountdown();setInterval(tickCountdown,1000);
 $("start").onclick=()=>{show("quiz");render()};
 $("next").onclick=()=>{if(idx<QUESTIONS.length-1){idx++;render()}else finish()};
 $("again").onclick=()=>{idx=0;score={TIU:0,TWK:0,TKP:0};wrongStreak=0;show("quiz");render()};
