@@ -57,10 +57,11 @@ h1 .hl{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var
 .promo .promo-price{font-size:44px;line-height:1.05;font-weight:900;color:#b9f04d;letter-spacing:-.02em}
 .promo .promo-save{font-weight:700;color:#fff}
 .promo .promo-note{margin-top:6px;font-size:14px;color:#dbe7f7}
-.countdown{display:flex;justify-content:center;gap:8px;margin-top:14px}
-.countdown .cd{min-width:62px;padding:9px 6px;border-radius:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35)}
-.countdown .cd b{display:block;font-size:24px;line-height:1;color:#fff;font-variant-numeric:tabular-nums}
-.countdown .cd small{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#c7d7f2}
+.quota{margin-top:14px}
+.quota-bar{height:12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);overflow:hidden}
+.quota-bar i{display:block;height:100%;background:#b9f04d;border-radius:999px}
+.quota-text{margin-top:8px;font-size:14px;color:#dbe7f7}
+.quota-text b{color:#fff}
 </style>
 </head>
 <body>
@@ -87,6 +88,7 @@ h1 .hl{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var
       <div class="full-info">
         <h2>Akses Versi Penuh</h2>
         <div class="price">Rp19.000 <s>Rp35.000</s></div>
+        <p style="margin:4px 0 0;font-weight:700;color:#b91c1c">Harga perdana khusus 100 pembeli pertama. Setelah itu naik ke Rp35.000.</p>
         <p style="line-height:1.6;color:#334155">417 soal TWK, TIU, dan TKP format 2026 dalam 3 Paket Tryout Penuh 110 soal/100 menit ala CAT. Ada analisis titik lemah, mode ulang soal yang pernah salah, materi ringkas, Mode Tantangan, pembahasan santai, dan kartu hasil. Tanpa login, langsung main.</p>
         <div style="display:grid;gap:10px;margin-top:14px">
           <a class="btn" data-buy href="#" target="_blank" rel="noopener">Beli Versi Penuh di Lynk.id →</a>
@@ -122,16 +124,14 @@ h1 .hl{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var
       <div class="weak" id="weakBox"></div>
       <p class="lead" style="font-size:17px">Sampel ini baru pemanasan. Di <b>versi penuh Anti Ribet</b> kamu lanjut ke 417 soal TWK, TIU, dan TKP, 3 Paket Tryout Penuh 110 soal/100 menit, analisis titik lemah, mode ulang soal salah, materi ringkas, dan kartu hasil.</p>
       <div class="promo">
-        <span class="promo-tag">Promo Masa Pendaftaran CPNS</span>
-        <div class="promo-old">Harga asli <s>Rp35.000</s></div>
+        <span class="promo-tag">Harga Perdana</span>
+        <div class="promo-old">Harga normal <s>Rp35.000</s></div>
         <div class="promo-price">Rp19.000</div>
         <div class="promo-save">Hemat Rp16.000 — tanpa login, langsung main</div>
-        <div class="promo-note">Harga promo berakhir saat pendaftaran CPNS ditutup, 21 Desember 2026 pukul 23.59 WITA. Sisa waktunya:</div>
-        <div class="countdown" aria-label="Hitung mundur promo">
-          <div class="cd"><b id="cdD">0</b><small>Hari</small></div>
-          <div class="cd"><b id="cdH">00</b><small>Jam</small></div>
-          <div class="cd"><b id="cdM">00</b><small>Menit</small></div>
-          <div class="cd"><b id="cdS">00</b><small>Detik</small></div>
+        <div class="promo-note">Harga perdana ini hanya untuk <b>100 pembeli pertama</b>. Setelah kuotanya habis, harga naik ke Rp35.000.</div>
+        <div class="quota" aria-label="Sisa kuota harga perdana">
+          <div class="quota-bar"><i id="quotaFill" style="width:100%"></i></div>
+          <div class="quota-text">Sisa kuota harga perdana: <b><span id="quotaLeft">100</span> dari 100</b></div>
         </div>
       </div>
       <a class="btn" data-buy href="#" target="_blank" rel="noopener">Amankan Versi Penuh di Lynk.id →</a>
@@ -232,17 +232,10 @@ function finish(){
   show("result");playSound("finish");
 }
 
-// Hitung mundur promo sampai pendaftaran CPNS ditutup.
-const PROMO_END=new Date("2026-12-21T23:59:59+08:00").getTime();
-function tickCountdown(){
-  let diff=Math.max(0,PROMO_END-Date.now());
-  const d=Math.floor(diff/86400000);diff-=d*86400000;
-  const h=Math.floor(diff/3600000);diff-=h*3600000;
-  const m=Math.floor(diff/60000);const sec=Math.floor((diff-m*60000)/1000);
-  const pad=n=>String(n).padStart(2,"0");
-  if($("cdD")){$("cdD").textContent=d;$("cdH").textContent=pad(h);$("cdM").textContent=pad(m);$("cdS").textContent=pad(sec)}
-}
-tickCountdown();setInterval(tickCountdown,1000);
+// Kuota harga perdana Rp19.000 untuk 100 pembeli pertama.
+// Perbarui angka ini setiap ada penjualan: sisa = 100 - jumlah pembeli.
+const KUOTA_TERSISA=100;
+if($("quotaLeft")){$("quotaLeft").textContent=KUOTA_TERSISA;$("quotaFill").style.width=Math.max(0,Math.min(100,KUOTA_TERSISA))+"%"}
 $("start").onclick=()=>{show("quiz");render()};
 $("next").onclick=()=>{if(idx<QUESTIONS.length-1){idx++;render()}else finish()};
 $("again").onclick=()=>{idx=0;score={TIU:0,TWK:0,TKP:0};wrongStreak=0;show("quiz");render()};
