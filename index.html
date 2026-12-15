@@ -91,6 +91,15 @@ h1 .hl{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var
 .confetti{position:absolute;top:-8px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:confettiFall 1.15s ease-in both;z-index:2}
 .result-score{animation:popIn .6s cubic-bezier(.2,.9,.25,1.3) both}
 .promo{animation:popIn .6s .2s cubic-bezier(.2,.9,.25,1.2) both}
+
+/* Tombol beli bergoyang memancing klik */
+@keyframes buyWiggle{0%,62%,100%{transform:rotate(0) scale(1)}66%{transform:rotate(-2.2deg) scale(1.04)}70%{transform:rotate(2.2deg) scale(1.04)}74%{transform:rotate(-2deg) scale(1.05)}78%{transform:rotate(2deg) scale(1.05)}82%{transform:rotate(-1.2deg) scale(1.03)}86%{transform:rotate(1.2deg) scale(1.03)}90%{transform:rotate(0) scale(1.02)}}
+@keyframes buyGlow{0%,100%{box-shadow:0 10px 26px rgba(132,204,22,.55)}50%{box-shadow:0 12px 44px rgba(132,204,22,.95)}}
+@keyframes shineSweep{0%{left:-70%}55%,100%{left:130%}}
+.buy-wiggle{position:relative;overflow:hidden;animation:buyWiggle 2.4s ease-in-out infinite,buyGlow 1.8s ease-in-out infinite;transform-origin:center}
+.buy-wiggle::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shineSweep 2.4s ease-in-out infinite;pointer-events:none}
+.buy-wiggle:active{animation:none;transform:scale(.96)}
+.sticky .buy-wiggle{animation-delay:.7s}
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
@@ -121,7 +130,7 @@ h1 .hl{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var
         <p style="margin:4px 0 0;font-weight:700;color:#b91c1c">Harga perdana khusus 100 pembeli pertama. Setelah itu naik ke Rp35.000.</p>
         <p style="line-height:1.6;color:#334155">417 soal TWK, TIU, dan TKP format 2026 dalam 3 Paket Tryout Penuh 110 soal/100 menit ala CAT. Ada analisis titik lemah, mode ulang soal yang pernah salah, materi ringkas, Mode Tantangan, pembahasan santai, dan kartu hasil. Tanpa login, langsung main.</p>
         <div style="display:grid;gap:10px;margin-top:14px">
-          <a class="btn" data-buy href="#" target="_blank" rel="noopener">Beli Versi Penuh di Lynk.id →</a>
+          <a class="btn buy-wiggle" data-buy href="#" target="_blank" rel="noopener">Beli Versi Penuh di Lynk.id →</a>
           <a class="btn wa" href="https://wa.me/6289513448923?text=Halo%20Admin%2C%20saya%20mau%20tanya-tanya%20dulu%20tentang%20Simulasi%20SKD%20CPNS%202026%20Anti%20Ribet%20versi%20penuh." target="_blank" rel="noopener">Tanya-Tanya Dulu via WhatsApp</a>
         </div>
       </div>
@@ -160,7 +169,7 @@ h1 .hl{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var
         <div class="promo-save">Hemat Rp16.000 — tanpa login, langsung main</div>
         <div class="promo-note">Harga perdana ini hanya untuk <b>100 pembeli pertama</b>. Setelah kuotanya habis, harga naik ke Rp35.000.</div>
       </div>
-      <a class="btn" data-buy href="#" target="_blank" rel="noopener">Amankan Versi Penuh di Lynk.id →</a>
+      <a class="btn buy-wiggle" data-buy href="#" target="_blank" rel="noopener">Amankan Versi Penuh di Lynk.id →</a>
       <a class="btn wa" href="https://wa.me/6289513448923?text=Halo%20Admin%2C%20saya%20mau%20tanya-tanya%20dulu%20tentang%20Simulasi%20SKD%20CPNS%202026%20Anti%20Ribet%20versi%20penuh." target="_blank" rel="noopener" style="margin-top:14px">Tanya-Tanya Dulu via WhatsApp</a>
       <button class="btn secondary" id="again" style="margin-top:14px">Ulang Sampel Gratis</button>
       <p class="note">Pembayaran dan pengiriman akses mengikuti sistem Lynk.id.</p>
@@ -168,7 +177,7 @@ h1 .hl{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var
   </section>
 </main>
 
-<div class="sticky"><div class="inner"><p>15 soal cuma pemanasan. Lanjut 417 soal?</p><a class="buy wa" href="https://wa.me/6289513448923?text=Halo%20Admin%2C%20saya%20mau%20tanya-tanya%20dulu%20tentang%20Simulasi%20SKD%20CPNS%202026%20Anti%20Ribet%20versi%20penuh." target="_blank" rel="noopener">Tanya WA</a><a class="buy" data-buy href="#" target="_blank" rel="noopener">Beli di Lynk.id →</a></div></div>
+<div class="sticky"><div class="inner"><p>15 soal cuma pemanasan. Lanjut 417 soal?</p><a class="buy wa" href="https://wa.me/6289513448923?text=Halo%20Admin%2C%20saya%20mau%20tanya-tanya%20dulu%20tentang%20Simulasi%20SKD%20CPNS%202026%20Anti%20Ribet%20versi%20penuh." target="_blank" rel="noopener">Tanya WA</a><a class="buy buy-wiggle" data-buy href="#" target="_blank" rel="noopener">Beli di Lynk.id →</a></div></div>
 
 <script>
 // GANTI SATU BARIS INI dengan link produk Lynk.id Anti Ribet Plus.
