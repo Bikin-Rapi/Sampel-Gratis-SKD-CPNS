@@ -57,11 +57,41 @@ h1 .hl{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var
 .promo .promo-price{font-size:44px;line-height:1.05;font-weight:900;color:#b9f04d;letter-spacing:-.02em}
 .promo .promo-save{font-weight:700;color:#fff}
 .promo .promo-note{margin-top:6px;font-size:14px;color:#dbe7f7}
-.quota{margin-top:14px}
-.quota-bar{height:12px;border-radius:999px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);overflow:hidden}
-.quota-bar i{display:block;height:100%;background:#b9f04d;border-radius:999px}
-.quota-text{margin-top:8px;font-size:14px;color:#dbe7f7}
-.quota-text b{color:#fff}
+
+/* Animasi agresif: landing, soal, feedback benar/salah */
+@keyframes heroIn{from{opacity:0;transform:translateY(26px) scale(.98)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+@keyframes btnPulse{0%,100%{box-shadow:0 10px 24px rgba(132,204,22,.45)}50%{box-shadow:0 10px 38px rgba(132,204,22,.85);transform:scale(1.02)}}
+@keyframes qIn{from{opacity:0;transform:translateX(46px)}to{opacity:1;transform:none}}
+@keyframes optIn{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+@keyframes popIn{0%{opacity:0;transform:scale(.82)}55%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+@keyframes shakeX{0%,100%{transform:none}15%{transform:translateX(-11px)}30%{transform:translateX(10px)}45%{transform:translateX(-8px)}60%{transform:translateX(7px)}75%{transform:translateX(-4px)}90%{transform:translateX(3px)}}
+@keyframes correctPulse{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes stampIn{0%{opacity:0;transform:scale(2.4) rotate(-14deg)}60%{opacity:1;transform:scale(.92) rotate(-4deg)}100%{opacity:1;transform:scale(1) rotate(-4deg)}}
+@keyframes confettiFall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:0;transform:translateY(190px) rotate(560deg)}}
+@keyframes flashGood{0%{box-shadow:0 0 0 0 rgba(34,197,94,.0)}30%{box-shadow:0 0 0 14px rgba(34,197,94,.35)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
+@keyframes flashBad{0%{box-shadow:0 0 0 0 rgba(239,68,68,0)}30%{box-shadow:0 0 0 14px rgba(239,68,68,.35)}100%{box-shadow:0 0 0 0 rgba(239,68,68,0)}}
+.hero{animation:heroIn .7s cubic-bezier(.2,.9,.25,1.2) both}
+#landing .card{animation:cardIn .7s .15s cubic-bezier(.2,.9,.25,1.15) both}
+#start{animation:btnPulse 1.6s ease-in-out infinite}
+.q{animation:qIn .45s cubic-bezier(.2,.9,.25,1.1) both}
+.opt{animation:optIn .45s cubic-bezier(.2,.9,.25,1.1) both;transition:transform .15s,background .15s,border-color .15s}
+.opt:nth-child(1){animation-delay:.05s}.opt:nth-child(2){animation-delay:.12s}.opt:nth-child(3){animation-delay:.19s}.opt:nth-child(4){animation-delay:.26s}.opt:nth-child(5){animation-delay:.33s}
+.opt:not(:disabled):hover{transform:translateX(6px) scale(1.01)}
+.opt:not(:disabled):active{transform:scale(.97)}
+.opt.correct,.opt.best{animation:correctPulse .55s ease both}
+.opt.wrong{animation:shakeX .55s ease both}
+.feedback.show{animation:popIn .5s cubic-bezier(.2,.9,.25,1.25) both;position:relative;overflow:hidden}
+.feedback.show.good{animation:popIn .5s cubic-bezier(.2,.9,.25,1.25) both,flashGood .8s ease both}
+.feedback.show.bad{animation:shakeX .55s ease both,flashBad .8s ease both}
+.feedback .stamp{display:inline-block;font-weight:900;letter-spacing:.06em;padding:4px 14px;border-radius:10px;margin-bottom:10px;animation:stampIn .45s cubic-bezier(.2,.9,.3,1.4) both}
+.feedback.good .stamp{background:#16a34a;color:#fff}
+.feedback.bad .stamp{background:#dc2626;color:#fff}
+.feedback.mid .stamp{background:#ca8a04;color:#fff}
+.confetti{position:absolute;top:-8px;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:confettiFall 1.15s ease-in both;z-index:2}
+.result-score{animation:popIn .6s cubic-bezier(.2,.9,.25,1.3) both}
+.promo{animation:popIn .6s .2s cubic-bezier(.2,.9,.25,1.2) both}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
@@ -129,10 +159,6 @@ h1 .hl{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var
         <div class="promo-price">Rp19.000</div>
         <div class="promo-save">Hemat Rp16.000 — tanpa login, langsung main</div>
         <div class="promo-note">Harga perdana ini hanya untuk <b>100 pembeli pertama</b>. Setelah kuotanya habis, harga naik ke Rp35.000.</div>
-        <div class="quota" aria-label="Sisa kuota harga perdana">
-          <div class="quota-bar"><i id="quotaFill" style="width:100%"></i></div>
-          <div class="quota-text">Sisa kuota harga perdana: <b><span id="quotaLeft">100</span> dari 100</b></div>
-        </div>
       </div>
       <a class="btn" data-buy href="#" target="_blank" rel="noopener">Amankan Versi Penuh di Lynk.id →</a>
       <a class="btn wa" href="https://wa.me/6289513448923?text=Halo%20Admin%2C%20saya%20mau%20tanya-tanya%20dulu%20tentang%20Simulasi%20SKD%20CPNS%202026%20Anti%20Ribet%20versi%20penuh." target="_blank" rel="noopener" style="margin-top:14px">Tanya-Tanya Dulu via WhatsApp</a>
@@ -173,7 +199,7 @@ const $=id=>document.getElementById(id);
 let soundOn=true;try{soundOn=localStorage.getItem("antiRibetMiniSound")!=="off"}catch(e){}
 let audioCtx=null;
 function updateSoundToggle(){$("soundToggle").textContent=soundOn?"🔊 Suara: Nyala":"🔇 Suara: Mati"}
-function tone(freq,start,dur,type="sine",vol=.16){
+function tone(freq,start,dur,type="sine",vol=.22){
   if(!soundOn)return;
   try{
     audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
@@ -186,10 +212,24 @@ function tone(freq,start,dur,type="sine",vol=.16){
   }catch(e){}
 }
 function playSound(kind){
-  if(kind==="good"){tone(659.25,0,.16);tone(880,.11,.22)}
-  else if(kind==="bad"){tone(330,0,.2,"triangle",.15);tone(196,.14,.3,"triangle",.15)}
-  else if(kind==="mid"){tone(523.25,0,.18,"sine",.12)}
-  else if(kind==="finish"){tone(523.25,0,.18);tone(659.25,.14,.18);tone(783.99,.28,.2);tone(1046.5,.42,.34)}
+  if(kind==="tap"){tone(740,0,.09,"square",.10);tone(1180,.05,.12,"square",.08)}
+  else if(kind==="welcome"){tone(523.25,0,.16,"triangle",.20);tone(659.25,.10,.16,"triangle",.20);tone(783.99,.20,.22,"triangle",.22);tone(1046.5,.32,.34,"triangle",.24)}
+  else if(kind==="start"){tone(392,0,.14,"sawtooth",.14);tone(587.33,.09,.14,"sawtooth",.14);tone(880,.18,.20,"sawtooth",.16);tone(1318.5,.30,.30,"triangle",.22)}
+  else if(kind==="next"){tone(880,0,.10,"square",.10);tone(1318.5,.07,.14,"square",.09)}
+  else if(kind==="good"){tone(659.25,0,.16,"triangle",.24);tone(880,.09,.16,"triangle",.24);tone(1108.7,.18,.18,"triangle",.24);tone(1318.5,.27,.34,"triangle",.26);tone(1760,.36,.30,"sine",.16)}
+  else if(kind==="bad"){tone(220,0,.26,"sawtooth",.20);tone(185,.16,.30,"sawtooth",.20);tone(130.81,.34,.42,"sawtooth",.22);tone(98,.34,.42,"square",.14)}
+  else if(kind==="mid"){tone(523.25,0,.18,"triangle",.18);tone(659.25,.12,.22,"triangle",.16)}
+  else if(kind==="finish"){tone(523.25,0,.20,"triangle",.24);tone(659.25,.13,.20,"triangle",.24);tone(783.99,.26,.20,"triangle",.24);tone(1046.5,.39,.30,"triangle",.26);tone(1318.5,.55,.44,"triangle",.26);tone(1568,.72,.50,"sine",.18)}
+}
+function buzz(pattern){try{if(navigator.vibrate)navigator.vibrate(pattern)}catch(e){}}
+function confettiBurst(container){
+  const colors=["#84cc16","#22c55e","#38bdf8","#facc15","#f472b6","#a78bfa"];
+  for(let k=0;k<26;k++){
+    const s=document.createElement("span");s.className="confetti";
+    s.style.left=(Math.random()*96)+"%";s.style.background=colors[k%colors.length];
+    s.style.animationDelay=(Math.random()*.25)+"s";s.style.transform="rotate("+(Math.random()*180)+"deg)";
+    container.appendChild(s);setTimeout(()=>s.remove(),1700);
+  }
 }
 $("soundToggle").onclick=()=>{soundOn=!soundOn;try{localStorage.setItem("antiRibetMiniSound",soundOn?"on":"off")}catch(e){};updateSoundToggle();if(soundOn)playSound("good")};
 updateSoundToggle();
@@ -214,14 +254,14 @@ function answer(i,btn){
   const group=item.tag.split(" ")[0];score[group]+=pts;
   buttons[item.a].classList.add(isTKP?"best":"correct");
   if(i!==item.a)btn.classList.add("wrong");
-  const good=isTKP?pts>=4:i===item.a;const mid=isTKP&&pts===3;playSound(good?"good":mid?"mid":"bad");
+  const good=isTKP?pts>=4:i===item.a;const mid=isTKP&&pts===3;playSound(good?"good":mid?"mid":"bad");buzz(good?[40,40,90]:mid?60:[90,50,140]);
   wrongStreak=good?0:wrongStreak+1;
   const fb=$("feedback");fb.className="feedback show "+(good?"good":mid?"mid":"bad");
   const title=isTKP?`Pilihanmu bernilai ${pts} dari 5.`:(good?"Benar. +5 poin.":"Belum tepat. Jawaban benar ditandai hijau.");
-  fb.innerHTML=`<h3>${title}</h3><div><b>Alasannya gini:</b> ${item.why}</div>`+(!good?`<div class="sarcasm">${sarcasm[Math.min(wrongStreak,5)-1]}</div>`:"");
+  fb.innerHTML=`<span class="stamp">${good?"✓ BENAR!":mid?"◐ LUMAYAN":"✗ SALAH"}</span><h3>${title}</h3><div><b>Alasannya gini:</b> ${item.why}</div>`+(!good?`<div class="sarcasm">${sarcasm[Math.min(wrongStreak,5)-1]}</div>`:"");
   $("barFill").style.width=((idx+1)/QUESTIONS.length*100)+"%";
   $("next").textContent=idx===QUESTIONS.length-1?"Lihat Hasilku →":"Soal Berikutnya →";
-  $("next").classList.remove("hidden");
+  $("next").classList.remove("hidden");if(good)confettiBurst(fb);
 }
 function finish(){
   const total=score.TIU+score.TWK+score.TKP;
@@ -229,16 +269,18 @@ function finish(){
   const ratios=[["TIU",score.TIU/30],["TWK",score.TWK/20],["TKP",score.TKP/25]].sort((a,b)=>a[1]-b[1]);
   $("weakBox").innerHTML=`<b>Titik lemah awalmu: ${ratios[0][0]}.</b><br>Di sampel singkat ini, ${ratios[0][0]} adalah bagian yang paling perlu kamu latih dulu. Di versi penuh, titik lemahnya dibedah per subtopik dan soal yang pernah salah bisa diulang sampai benar.`;
   $("resultTitle").textContent=total>=60?"lumayan meyakinkan.":total>=45?"sudah ada modalnya.":"perlu dilatih serius.";
-  show("result");playSound("finish");
+  show("result");playSound("finish");buzz([60,50,60,50,160]);confettiBurst($("result").querySelector(".card"));
 }
 
-// Kuota harga perdana Rp19.000 untuk 100 pembeli pertama.
-// Perbarui angka ini setiap ada penjualan: sisa = 100 - jumlah pembeli.
-const KUOTA_TERSISA=100;
-if($("quotaLeft")){$("quotaLeft").textContent=KUOTA_TERSISA;$("quotaFill").style.width=Math.max(0,Math.min(100,KUOTA_TERSISA))+"%"}
-$("start").onclick=()=>{show("quiz");render()};
-$("next").onclick=()=>{if(idx<QUESTIONS.length-1){idx++;render()}else finish()};
-$("again").onclick=()=>{idx=0;score={TIU:0,TWK:0,TKP:0};wrongStreak=0;show("quiz");render()};
+let welcomed=false;
+document.addEventListener("pointerdown",e=>{
+  if(!welcomed){welcomed=true;if(!$("landing").classList.contains("hidden")){playSound("welcome");return}}
+  const t=e.target.closest("a,button");
+  if(t&&t.id!=="soundToggle"&&!t.classList.contains("opt")&&t.id!=="start"&&t.id!=="next"&&t.id!=="again")playSound("tap");
+});
+$("start").onclick=()=>{welcomed=true;playSound("start");buzz(50);show("quiz");render()};
+$("next").onclick=()=>{if(idx<QUESTIONS.length-1){playSound("next");idx++;render()}else finish()};
+$("again").onclick=()=>{playSound("start");idx=0;score={TIU:0,TWK:0,TKP:0};wrongStreak=0;show("quiz");render()};
 </script>
 </body>
 </html>
