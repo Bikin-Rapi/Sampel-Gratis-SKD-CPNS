@@ -93,14 +93,14 @@ h1 .hl{font-family:var(--font-serif);font-style:italic;font-weight:400;color:var
 .promo{animation:popIn .6s .2s cubic-bezier(.2,.9,.25,1.2) both}
 
 /* Tombol beli bergoyang memancing klik */
-@keyframes buyWiggle{0%,62%,100%{transform:rotate(0) scale(1)}66%{transform:rotate(-2.2deg) scale(1.04)}70%{transform:rotate(2.2deg) scale(1.04)}74%{transform:rotate(-2deg) scale(1.05)}78%{transform:rotate(2deg) scale(1.05)}82%{transform:rotate(-1.2deg) scale(1.03)}86%{transform:rotate(1.2deg) scale(1.03)}90%{transform:rotate(0) scale(1.02)}}
+@keyframes buyWiggle{0%,100%{transform:translateY(0) rotate(0deg) scale(1)}8%{transform:translateY(-5px) rotate(-3deg) scale(1.05)}16%{transform:translateY(2px) rotate(3deg) scale(1.06)}24%{transform:translateY(-5px) rotate(-3.4deg) scale(1.07)}32%{transform:translateY(2px) rotate(3.4deg) scale(1.07)}40%{transform:translateY(-4px) rotate(-2.4deg) scale(1.05)}48%{transform:translateY(0) rotate(2.4deg) scale(1.04)}56%{transform:translateY(-2px) rotate(-1.2deg) scale(1.02)}64%{transform:translateY(0) rotate(0deg) scale(1)}}
 @keyframes buyGlow{0%,100%{box-shadow:0 10px 26px rgba(132,204,22,.55)}50%{box-shadow:0 12px 44px rgba(132,204,22,.95)}}
 @keyframes shineSweep{0%{left:-70%}55%,100%{left:130%}}
-.buy-wiggle{position:relative;overflow:hidden;animation:buyWiggle 2.4s ease-in-out infinite,buyGlow 1.8s ease-in-out infinite;transform-origin:center}
-.buy-wiggle::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shineSweep 2.4s ease-in-out infinite;pointer-events:none}
+.buy-wiggle{position:relative;overflow:hidden;animation:buyWiggle 1.7s ease-in-out infinite!important,buyGlow 1.4s ease-in-out infinite!important;transform-origin:center;will-change:transform;z-index:1}
+.buy-wiggle::after{content:"";position:absolute;top:0;left:-70%;width:45%;height:100%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.75),transparent);transform:skewX(-20deg);animation:shineSweep 1.7s ease-in-out infinite;pointer-events:none}
 .buy-wiggle:active{animation:none;transform:scale(.96)}
 .sticky .buy-wiggle{animation-delay:.7s}
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;animation-iteration-count:1!important}}
+@media(prefers-reduced-motion:reduce){*:not(.buy-wiggle){animation-duration:.01s!important;animation-iteration-count:1!important}}
 </style>
 </head>
 <body>
